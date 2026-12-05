@@ -1,72 +1,71 @@
-# Salud y ambiente en el Perú — Métodos Numéricos
+# Métodos numéricos aplicados a salud y contaminación en el Perú
 
-Aplicación de MATLAB Online con interfaz generada por código. Permite explorar diez indicadores peruanos relacionados con salud y contaminación. La app viene con los datos CSV dentro del repositorio: no requiere instalar complementos ni conectarse a internet para ejecutarse.
+## Tema seleccionado
 
-## Tema del proyecto
+**Análisis numérico de indicadores de salud y contaminación del aire en el Perú.** Es un solo tema de investigación con varios indicadores relacionados. La aplicación analiza cada serie por separado, respeta sus unidades y permite comparar tendencias relativas con índice base 100.
 
-**Análisis numérico de indicadores de salud y contaminación del aire en el Perú.**
+## Qué incluye
 
-El proyecto aborda este tema mediante varios indicadores: tabaquismo, exposición a PM2.5, acceso a combustibles limpios para cocinar y emisiones de contaminantes. A cada serie seleccionada se le aplican los seis métodos numéricos del curso. Así, el tema es uno solo y los indicadores son distintas variables que permiten explorarlo.
+- Aplicación MATLAB con selección de indicador y periodo.
+- Diez series locales de Perú para ejecutar sin conexión.
+- Seis bloques del sílabo aplicados a cada serie seleccionada.
+- Pestañas de análisis, métodos, comparación, datos y fuentes.
+- Funciones numéricas separadas de la interfaz en `src/`.
+
+| Indicador | Periodo | Unidad | Interpretación |
+| --- | --- | --- | --- |
+| Uso de tabaco en adultos | 2000–2024, observaciones disponibles | % de adultos | Incluye tabaco sin humo además de fumar. |
+| Exposición exterior a PM2.5 | 1998–2024 | µg/m³ | Promedio anual ponderado por población. |
+| Sin acceso a combustibles limpios para cocinar | 2000–2024 | % de población | Proxy relacionado con contaminación doméstica; no mide concentración dentro del hogar. |
+| NH₃, carbono negro, CO, NOₓ, COV no metánicos, carbono orgánico y SO₂ | 1990–2022 | toneladas | Emisiones estimadas; no equivalen a la concentración respirada ni a un efecto sanitario. |
+
+Los CSV usan las columnas `Year` y `Value`. Son copias descargadas de Our World in Data el 4 de diciembre de 2026.
+
+## Correspondencia con el trabajo
+
+| Lo que pide la consigna | Cómo se refleja en el código |
+| --- | --- |
+| Programa MATLAB | `main.m` crea la interfaz; `src/` contiene los métodos. |
+| Un tema seleccionado | Tema común de salud y contaminación ambiental en Perú; los indicadores son variables separadas del mismo tema. |
+| Al menos cinco temas del curso | Se aplican seis bloques del sílabo en cada indicador. |
+| Código fuente | Incluido en `main.m`, `src/` y `data/`. |
+
+La consigna también pide trabajo escrito y presentación. Este paquete cubre el código fuente, tal como se acordó para esta etapa; esos dos entregables quedan pendientes.
+
+## Métodos numéricos
+
+| Bloque del sílabo | Implementación | Archivo |
+| --- | --- | --- |
+| Teoría de errores | Residuales del ajuste; MAE, RMSE y error absoluto máximo. No son incertidumbre oficial de los datos. | `src/analyzeSeries.m` |
+| Ecuaciones no lineales | Método de bisección para encontrar cruces del ajuste cuadrático con un objetivo dentro del intervalo observado. | `src/bisectionRoot.m` |
+| Ecuaciones algebraicas | Sistema normal de mínimos cuadrados, resuelto con eliminación gaussiana y pivoteo parcial. | `src/gaussianSolve.m` |
+| Ajuste e interpolación | Ajuste cuadrático e interpolación local de Lagrange con hasta tres observaciones cercanas. | `src/analyzeSeries.m`, `src/lagrangeValueDerivative.m` |
+| Integración y derivación | Trapecio compuesto; Simpson cuando la malla es uniforme; diferencias finitas y derivada de Lagrange. | `src/integrateSeries.m`, `src/finiteDifference.m`, `src/lagrangeValueDerivative.m` |
+| Ecuaciones diferenciales | Modelo empírico `y' = a + b y` integrado con Euler explícito; no es un pronóstico ni prueba causalidad. | `src/fitOdeEuler.m` |
 
 ## Ejecutar en MATLAB Online
 
-1. Abre o clona este repositorio en MATLAB Online.
-2. En el panel **Files**, abre `main.m`.
-3. Pulsa **Run** o escribe `main` en la Command Window.
-4. Selecciona un indicador y un periodo. Ajusta el año de interpolación y el valor objetivo; después pulsa **ANALIZAR DATOS**.
-5. Explora las pestañas **Panel de análisis**, **Seis temas numéricos**, **Comparar tendencias**, **Datos del indicador** y **Proyecto y fuentes**.
+1. Sube el ZIP a MATLAB Drive y extráelo en una carpeta nueva, o clona el repositorio.
+2. Abre la carpeta que contiene `main.m`, `data/` y `src/`.
+3. Abre `main.m` y pulsa **Run**, o escribe `main` en la Command Window.
+4. Elige un indicador, ajusta el periodo y pulsa **ANALIZAR DATOS**. El contador y el resumen confirman la ejecución; la gráfica, la tabla de métodos y la tabla de datos se actualizan.
+5. En **Comparar tendencias**, selecciona dos series. La app normaliza cada una a base 100 en el primer año compartido; compara cambios relativos, no niveles ni causalidad.
 
-En **Comparar tendencias**, elige dos indicadores y pulsa **COMPARAR**. La app los convierte a un índice con base 100 en el primer año común para comparar su cambio relativo, sin mezclar sus unidades. En **Datos del indicador** puedes consultar los años y valores exactos del análisis.
+No requiere toolboxes adicionales ni acceso a internet en tiempo de ejecución.
 
-La ventana se construye con componentes MATLAB (`uifigure`, menús, campos, tablas y ejes) al ejecutar `main.m`. No hace falta acomodar componentes manualmente en App Designer.
+## Alcances y límites
 
-## Finalidad
+- La consigna menciona plomo, tabaquismo y contaminación exterior e interior. Esta aplicación representa tabaquismo, contaminación exterior, un proxy doméstico y emisiones. No incluye una serie de plomo para Perú.
+- La serie de concentración de plomo en sangre adulta disponible en Our World in Data solo presenta 2019 y no incluye Perú. Por eso no se inventa una tendencia peruana ni se extrapola una serie inexistente. Si el docente exige plomo, soliciten una fuente peruana alternativa y citen sus condiciones de uso.
+- El acceso a combustibles limpios es un indicador indirecto de contaminación interior. Las emisiones no son exposición personal. Ninguna correlación o tendencia de la app demuestra causalidad.
+- La comparación entre indicadores usa índice base 100 dentro de los años comunes; no mezcla sus unidades.
+- Antes de entregar, completen los integrantes y códigos del grupo en la carátula. El DOCX indica grupo de cinco, mientras que el sílabo limita a cuatro los grupos de una actividad de investigación formativa; confirmen con el docente qué regla aplica al trabajo final.
 
-Explorar la evolución temporal de indicadores de Perú y mostrar, con cálculos explicados, cómo se aplican los seis temas del curso de Métodos Numéricos. La app es educativa: una tendencia o correlación no demuestra que una variable cause otra, y las estimaciones no son pronósticos oficiales.
+## Fuentes y atribución
 
-## Indicadores y datos
+- Tabaco: [Our World in Data — Share of adults who smoke or use other tobacco](https://ourworldindata.org/grapher/share-of-adults-who-smoke), con datos de OMS.
+- PM2.5 exterior: [Our World in Data — Exposure to outdoor air pollution](https://ourworldindata.org/grapher/outdoor-air-pollution-exposure), basado en SatPM del Atmospheric Composition Analysis Group de Washington University.
+- Combustibles limpios: [Our World in Data — Share of the population without access to clean fuels for cooking](https://ourworldindata.org/grapher/share-of-the-population-without-access-to-clean-fuels-for-cooking), con datos de OMS.
+- Emisiones: [Our World in Data — Emissions of air pollutants from all sectors](https://ourworldindata.org/grapher/air-pollution), basado en CEDS.
 
-Los CSV contienen solo observaciones de Perú y usan las columnas `Year` y `Value`.
-
-| Archivo | Indicador | Periodo disponible | Unidad |
-|---|---|---:|---|
-| `data/01_tabaquismo_peru.csv` | Prevalencia de uso actual de tabaco en adultos de 15 años o más, estandarizada por edad | 2000–2024 (observaciones publicadas disponibles) | % de adultos |
-| `data/02_exposicion_pm25_exterior_peru.csv` | Exposición media anual ponderada por población a PM2.5 en exteriores | 1998–2024 | µg/m³ |
-| `data/03_sin_acceso_combustibles_peru.csv` | Población sin acceso a combustibles limpios para cocinar; proxy relacionado con contaminación doméstica | 2000–2024 | % de población |
-| `data/04_emisiones_amoniaco_peru.csv` | Emisiones anuales de amoníaco (NH₃) | 1990–2022 | toneladas |
-| `data/05_emisiones_carbono_negro_peru.csv` | Emisiones anuales de carbono negro | 1990–2022 | toneladas |
-| `data/06_emisiones_monoxido_carbono_peru.csv` | Emisiones anuales de monóxido de carbono (CO) | 1990–2022 | toneladas |
-| `data/07_emisiones_oxidos_nitrogeno_peru.csv` | Emisiones anuales de óxidos de nitrógeno (NOₓ) | 1990–2022 | toneladas |
-| `data/08_emisiones_covn_peru.csv` | Emisiones anuales de COV no metánicos | 1990–2022 | toneladas |
-| `data/09_emisiones_carbono_organico_peru.csv` | Emisiones anuales de carbono orgánico | 1990–2022 | toneladas |
-| `data/10_emisiones_dioxido_azufre_peru.csv` | Emisiones anuales de dióxido de azufre (SO₂) | 1990–2022 | toneladas |
-
-El indicador de tabaco incluye tabaco sin humo además de fumar. El indicador doméstico mide acceso a combustibles limpios, no la concentración de contaminantes dentro del hogar ni muertes atribuibles. Las emisiones CEDS son estimaciones de lo liberado por fuentes emisoras; no representan la concentración que respira una persona ni un efecto sanitario medido. Se mantienen como series separadas porque tienen unidades y periodos distintos. La comparación normalizada alinea años por interpolación lineal dentro del periodo compartido; permite contrastar tendencias relativas, no niveles ni causalidad.
-
-La app recibe snapshots de datos descargados de Our World in Data el **4 de diciembre de 2026**. Para emisiones se conservó el tramo 1990–2022; los demás indicadores mantienen las observaciones disponibles de Perú. Para actualizar, descarga los CSV de las páginas enlazadas, filtra `Code = PER`, conserva el año y la columna del indicador, y reemplaza el archivo correspondiente. Mantén los nombres de columnas `Year` y `Value`.
-
-### Fuentes y atribución
-
-- Tabaquismo/uso de tabaco: [Share of adults who smoke or use other tobacco](https://ourworldindata.org/grapher/share-of-adults-who-smoke), OMS – Global Health Observatory, procesado por Our World in Data. [CSV](https://ourworldindata.org/grapher/share-of-adults-who-smoke.csv?v=1&csvType=full&useColumnShortNames=false).
-- Contaminación exterior: [Exposure to outdoor air pollution](https://ourworldindata.org/grapher/outdoor-air-pollution-exposure), SatPM del Atmospheric Composition Analysis Group de Washington University, procesado por Our World in Data. [CSV](https://ourworldindata.org/grapher/outdoor-air-pollution-exposure.csv?v=1&csvType=full&useColumnShortNames=false).
-- Indicador doméstico: [Share of the population without access to clean fuels for cooking](https://ourworldindata.org/grapher/share-of-the-population-without-access-to-clean-fuels-for-cooking), OMS – Global Health Observatory, procesado por Our World in Data. [CSV](https://ourworldindata.org/grapher/share-of-the-population-without-access-to-clean-fuels-for-cooking.csv?v=1&csvType=full&useColumnShortNames=false).
-- Emisiones de NH₃, carbono negro, CO, NOₓ, COV no metánicos, carbono orgánico y SO₂: [Emissions of air pollutants from all sectors](https://ourworldindata.org/grapher/air-pollution), Community Emissions Data System (CEDS), Hoesly et al. (2024), procesado por Our World in Data. [CSV](https://ourworldindata.org/grapher/air-pollution.csv?v=1&csvType=full&useColumnShortNames=false&pollutant=all_pollutants&sector=all_sectors&per_capita=total).
-
-Se atribuye cada fuente a sus proveedores originales y a Our World in Data. Las condiciones de reutilización de datos de terceros también aplican.
-
-## Seis temas numéricos aplicados
-
-1. **Teoría de errores:** residuos del ajuste frente a las observaciones, error absoluto medio (MAE), raíz del error cuadrático medio (RMSE) y error absoluto máximo. Son errores del modelo de ajuste, no márgenes oficiales de incertidumbre del dataset.
-2. **Ecuaciones no lineales:** bisección para resolver `p(t) − objetivo = 0` sobre el periodo elegido, donde `p(t)` es el ajuste polinómico.
-3. **Ecuaciones algebraicas:** sistema normal de mínimos cuadrados resuelto mediante eliminación gaussiana con pivoteo parcial.
-4. **Ajuste de curvas e interpolación:** ajuste polinómico de grado hasta 2 e interpolación lineal en el año elegido. No extrapola fuera del rango de datos.
-5. **Integración y derivación numérica:** regla trapezoidal para el área bajo la serie y diferencias finitas para aproximar el cambio anual.
-6. **Ecuaciones diferenciales:** Euler explícito integra `dy/dt = f(t)`, usando como `f(t)` la pendiente estimada entre observaciones; se informa el RMSE de la trayectoria reconstruida frente a los datos.
-
-## Autores
-
-- Juan Manuel Cari Quispe
-- Joselin Sharon Condori Catunta
-- Flor de Liz Velazque Quispe
-
-Curso: Métodos Numéricos · 2026B.
+Se conservan las fuentes originales y Our World in Data en la atribución. Revisa licencias y citas de los proveedores al reutilizar los CSV.
