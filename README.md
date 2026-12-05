@@ -2,6 +2,12 @@
 
 Aplicación de MATLAB Online con interfaz generada por código. Permite explorar diez indicadores peruanos relacionados con salud y contaminación. La app viene con los datos CSV dentro del repositorio: no requiere instalar complementos ni conectarse a internet para ejecutarse.
 
+## Tema del proyecto
+
+**Análisis numérico de indicadores de salud y contaminación del aire en el Perú.**
+
+El proyecto aborda este tema mediante varios indicadores: tabaquismo, exposición a PM2.5, acceso a combustibles limpios para cocinar y emisiones de contaminantes. A cada serie seleccionada se le aplican los seis métodos numéricos del curso. Así, el tema es uno solo y los indicadores son distintas variables que permiten explorarlo.
+
 ## Ejecutar en MATLAB Online
 
 1. Abre o clona este repositorio en MATLAB Online.
